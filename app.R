@@ -6,6 +6,74 @@ library(shiny)
 # --------------------------------
 
 ui <- fluidPage(
+  # Dashboard styling
+  tags$head(
+    tags$style(HTML("
+    
+      body {
+        background-color: #ffffff;
+        font-family: Arial, sans-serif;
+      }
+      
+      .container-fluid {
+        padding: 20px;
+      }
+      
+      h1 {
+        font-weight: bold;
+        margin-bottom: 25px;
+      }
+      
+      h2 {
+        font-weight: 600;
+      }
+      
+      h3 {
+        font-weight: 600;
+        margin-top: 25px;
+      }
+      
+      .well {
+        background-color: #f5f5f5;
+        border: 1px solid #dddddd;
+        border-radius: 5px;
+        box-shadow: none;
+      }
+      
+      .sidebarPanel {
+        background-color: #f5f5f5;
+      }
+      
+      .nav-tabs {
+        margin-bottom: 20px;
+      }
+      
+      .nav-tabs > li > a {
+        font-size: 14px;
+      }
+      
+      .summary-card {
+        min-height: 170px;
+        text-align: left;
+        padding: 15px;
+      }
+      
+      .summary-card h2 {
+        font-size: 30px;
+        margin-top: 15px;
+      }
+      
+      .section-description {
+        color: #666666;
+        margin-bottom: 20px;
+      }
+      
+      .dataTables_wrapper {
+        margin-top: 15px;
+      }
+      
+    "))
+  ),
   
   # App title
   titlePanel("DIG Trial Data Dashboard"),
@@ -57,7 +125,6 @@ ui <- fluidPage(
         # ----------------------------
         # OVERVIEW TAB
         # ----------------------------
-        
         tabPanel(
           "Overview",
           
@@ -75,7 +142,7 @@ ui <- fluidPage(
               wellPanel(
                 h4("Trial Participants"),
                 h2("6,800"),
-                p("Total participants")
+                p("Total participants enrolled in the trial.")
               )
             ),
             
@@ -84,8 +151,7 @@ ui <- fluidPage(
               wellPanel(
                 h4("Treatment Groups"),
                 h2("2"),
-                p("Placebo: 3,403"),
-                p("Digoxin: 3,397")
+                p("Digoxin and placebo groups.")
               )
             ),
             
@@ -94,42 +160,50 @@ ui <- fluidPage(
               wellPanel(
                 h4("Primary Outcome"),
                 h2("DWHF"),
-                p("Death or hospitalisation due to heart failure")
+                p("Death or hospitalisation due to heart failure.")
               )
             )
-            
           ),
           
           br(),
           
-          h4("About the DIG Trial"),
+          # About the trial
+          h3("About the DIG Trial"),
           
-          p("The DIG Trial investigated the effects of digoxin in patients with heart
-            failure. Explore the participant characteristics, treatment allocations and
-            clinical outcomes recorded during the study."),
+          p("The DIG Trial examined the effect of digoxin in patients with heart failure."),
+          
+          p("This dashboard explores participant demographics, baseline clinical characteristics, treatment group differences and clinical outcomes."),
           
           br(),
           
+          # Treatment distribution
           h3("Treatment Group Distribution"),
           
-          p("Explore how particpants were allocated between the digoxin treatment and
-            placebo groups."),
+          p("Explore how participants were allocated between the digoxin treatment and placebo groups."),
           
           wellPanel(
-            h4("Treatment Alllocation"),
-            plotOutput("treatment_distribution_plot"),
-            p("Placebo: 3,403 participants (50.04%)"),
+            h4("Treatment Allocation"),
             
-            p("Digoxin: 3,397 participants (49.96%)"),
+            plotOutput("treatment_distribution_plot", height = "300px"),
             
-            p("The two treatment groups contain approximately equal numbers
-              of participants.")
+            fluidRow(
+              column(
+                6,
+                h4("Placebo"),
+                h3("3,403"),
+                p("50.04% of participants")
+              ),
+              
+              column(
+                6,
+                h4("Digoxin"),
+                h3("3,397"),
+                p("49.96% of participants")
+              )
+            ),
+            
+            p("The two treatment groups contain approximately equal numbers of participants.")
           )
-            
-            
-
-          
-          
         ),
         
         # ----------------------------
@@ -145,26 +219,41 @@ ui <- fluidPage(
           
           br(),
           
+          # Dataset information
           h3("Dataset Information"),
           
           wellPanel(
-          h4("About the dataset"),
-          p("This dataset contains information colected as part of the DIG trial."),
-          p("It includes participant characteristics, treatment group allocation and
-            clinical outcones.")
+            h4("About the dataset"),
+            
+            p("This dataset contains information collected as part of the DIG Trial."),
+            
+            p("It includes participant characteristics, treatment group allocation and clinical outcomes.")
           ),
           
           br(),
           
+          # Dataset summary
           h3("Dataset Summary"),
+          
+          p("Descriptive statistics provide an overview of the variables included in the dataset."),
           
           tableOutput("summary_table"),
           
           br(),
           
+          # Dataset structure
+          h3("Dataset Structure"),
+          
+          p("Explore the variables recorded for participants in the DIG Trial."),
+          
+          tableOutput("structure_table"),
+          
+          br(),
+          
+          # Participant data
           h3("Participant Data"),
           
-          p("A detailed view of the participant-level data will be displayed here."),
+          p("View individual participant records from the DIG Trial dataset."),
           
           tableOutput("data_table")
         ),
@@ -284,7 +373,7 @@ ui <- fluidPage(
       
     )
     
-  )
+)
   
 
 
