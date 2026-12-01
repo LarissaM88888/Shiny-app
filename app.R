@@ -222,15 +222,27 @@ ui <- fluidPage(
           # Dataset information
           h3("Dataset Information"),
           
-          wellPanel(
-            h4("About the dataset"),
-            
-            p("This dataset contains information collected as part of the DIG Trial."),
-            
-            p("It includes participant characteristics, treatment group allocation and clinical outcomes.")
+          fluidRow(
+            column(
+              6,
+              wellPanel(
+            h4("Number or Participants"),
+            h2("6,800"),
+            p("Total participant records in the dataset.")
+              )
+            ),
+            column(
+              6,
+              wellPanel(
+                h4("Number of Variables"),
+                h2("72"),
+                p("Variables containing demographic and clinical information.")
+              )
+            )
           ),
-          
           br(),
+            
+            
           
           # Dataset summary
           h3("Dataset Summary"),
@@ -244,7 +256,8 @@ ui <- fluidPage(
           # Dataset structure
           h3("Dataset Structure"),
           
-          p("Explore the variables recorded for participants in the DIG Trial."),
+          p("The datset contains demographic information, baseline clinical
+        measurements, treatment allocation and recored clinical outcomes."),
           
           tableOutput("structure_table"),
           
