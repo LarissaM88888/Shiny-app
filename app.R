@@ -279,21 +279,41 @@ ui <- fluidPage(
       in the DIG Trial."),
             
             br(),
-            
+            #Demographic characteristics
             h3("Demogaphic Characteristics"),
+            p("This section explores the age and sex distribution of the trial 
+              participants."),
+            fluidRow(
+              
+              column(
+                6,
+                
             
             wellPanel(
               h4("Age Distribution"),
-              plotOutput("age_distribution_plot")
+              plotOutput("age_distribution_plot", height = "300px")
+            )
+              ),
+            column(
+              6,
+              wellPanel(
+                hr("Sex Distribution"),
+                plotOutput("sex_distribution_plot", height="300px")
+              )
+            )
             ),
-            
             br(),
-            
+            #Clinical characteristics
             h3("Clinical Characteristics"),
+            
+            p("Explore baseline clinical measurements recorded for participants at the 
+          begininning of the trial"),
+            
+          
             
             wellPanel(
               h4("Baseline Clinical Characteristics"),
-              plotOutput("clinical_charcteristics_plot")
+              plotOutput("clinical_charcteristics_plot", height = "350px")
             )
           ),
               
