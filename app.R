@@ -329,24 +329,35 @@ ui <- fluidPage(
             
             h2("Treatment Group Comparison"),
             
-            p("Explore differences between the treatment and placebo groups."),
+            p("Compare demographic and baseline clinical characteristics between
+          particpants allocated to the digoxin and placebo groups."),
             
             br(),
             
-            h3("Group Characteristics"),
+            #Age comparison
+            h3("Demographic Comparison"),
+            
+            p("Examine differenced in the age distribution of participants across
+          two treatment groups."),
+            
+            
+            
             
             wellPanel(
               h4("Age by Treatment Group"),
-              plotOutput("age_group_plot")
+              plotOutput("age_group_plot", height = "350px")
             ),
             
             br(),
             
             h3("Clinical Comparisons"),
             
+            p("Explore differences in baseline clinical measurements between the digoxin
+            and placebo groups."),
+            
             wellPanel(
               h4("Baseline Clinical Characteristics by Group"),
-              plotOutput("clinical_group_plot")
+              plotOutput("clinical_group_plot", height ="400px")
             )
           ),
           
@@ -364,21 +375,28 @@ ui <- fluidPage(
         
         
             h3("Primary Outcome"),
+          
+          p("The primary outcome examines death or hospitalisation due to worsening
+          
+          heart failure (DWHF)."),
             
         
             wellPanel(
               h4("Death or Hospitalisation Due to Heart Failure (DWHF) "),
-              plotOutput("primary_outcome_plot")
+              plotOutput("primary_outcome_plot", height ="350px")
             ),
     
   
             br(),
             
             h3("Secondary Outcomes"),
+          
+          p("Explore other clinical outcomes recorded during the trial, including
+          hospitalisations for cardiovascular conditions."),
             
             wellPanel(
               h4("Secondary Clinical Outcomes"),
-              plotOutput("secondary_outcomes_plot")
+              plotOutput("secondary_outcomes_plot", height = "400px")
             )
         )
       
