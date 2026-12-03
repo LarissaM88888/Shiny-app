@@ -1,11 +1,20 @@
 
 library(shiny)
 
+data <- read.csv("data/DIG-1.csv")
+
+# --------------------------------
+# DATA PREPARATION
+# --------------------------------
+
+source("data_preparation.R")
+
 # --------------------------------
 # USER INTERFACE
 # --------------------------------
 
 ui <- fluidPage(
+  
   # Dashboard styling
   tags$head(
     tags$style(HTML("
@@ -94,7 +103,7 @@ ui <- fluidPage(
       
       selectInput(
         "treatment_filter",
-         "Treatment Group",
+        "Treatment Group",
         choices = c(
           "All Groups",
           "Placebo",
@@ -102,6 +111,7 @@ ui <- fluidPage(
         ),
         selected = "All Groups"
       ),
+      
       selectInput(
         "sex_filter",
         "Sex",
@@ -112,10 +122,7 @@ ui <- fluidPage(
         ),
         selected = "All"
       ) 
-       
     ),
-      
-     
     
     # MAIN DASHBOARD
     mainPanel(
@@ -125,6 +132,7 @@ ui <- fluidPage(
         # ----------------------------
         # OVERVIEW TAB
         # ----------------------------
+        
         tabPanel(
           "Overview",
           
@@ -226,9 +234,9 @@ ui <- fluidPage(
             column(
               6,
               wellPanel(
-            h4("Number or Participants"),
-            h2("6,800"),
-            p("Total participant records in the dataset.")
+                h4("Number or Participants"),
+                h2("6,800"),
+                p("Total participant records in the dataset.")
               )
             ),
             column(
@@ -241,8 +249,8 @@ ui <- fluidPage(
             )
           ),
           br(),
-            
-            
+          
+          
           
           # Dataset summary
           h3("Dataset Summary"),
@@ -270,100 +278,100 @@ ui <- fluidPage(
           
           tableOutput("data_table")
         ),
-          #Participant Characteristics tab
-          tabPanel(
-            "Participant Characteristics",
-            h2("Participant Characteristics"),
-            
-            p("Explore the demographic and clinical characteristics of particpants
+        #Participant Characteristics tab
+        tabPanel(
+          "Participant Characteristics",
+          h2("Participant Characteristics"),
+          
+          p("Explore the demographic and clinical characteristics of particpants
       in the DIG Trial."),
-            
-            br(),
-            #Demographic characteristics
-            h3("Demogaphic Characteristics"),
-            p("This section explores the age and sex distribution of the trial 
+          
+          br(),
+          #Demographic characteristics
+          h3("Demogaphic Characteristics"),
+          p("This section explores the age and sex distribution of the trial 
               participants."),
-            fluidRow(
-              
-              column(
-                6,
-                
+          fluidRow(
             
-            wellPanel(
-              h4("Age Distribution"),
-              plotOutput("age_distribution_plot", height = "300px")
-            )
-              ),
+            column(
+              6,
+              
+              
+              wellPanel(
+                h4("Age Distribution"),
+                plotOutput("age_distribution_plot", height = "300px")
+              )
+            ),
             column(
               6,
               wellPanel(
-                hr("Sex Distribution"),
+                h4("Sex Distribution"),
                 plotOutput("sex_distribution_plot", height="300px")
               )
             )
-            ),
-            br(),
-            #Clinical characteristics
-            h3("Clinical Characteristics"),
-            
-            p("Explore baseline clinical measurements recorded for participants at the 
+          ),
+          br(),
+          #Clinical characteristics
+          h3("Clinical Characteristics"),
+          
+          p("Explore baseline clinical measurements recorded for participants at the 
           begininning of the trial"),
-            
           
-            
-            wellPanel(
-              h4("Baseline Clinical Characteristics"),
-              plotOutput("clinical_charcteristics_plot", height = "350px")
-            )
-          ),
-              
-            
-            
-      
-            
           
-         
-          #Treatment comparison tab
-          tabPanel(
-            "Treatment Comparison",
-            
-            h2("Treatment Group Comparison"),
-            
-            p("Compare demographic and baseline clinical characteristics between
+          
+          wellPanel(
+            h4("Baseline Clinical Characteristics"),
+            plotOutput("clinical_charcteristics_plot", height = "350px")
+          )
+        ),
+        
+        
+        
+        
+        
+        
+        
+        #Treatment comparison tab
+        tabPanel(
+          "Treatment Comparison",
+          
+          h2("Treatment Group Comparison"),
+          
+          p("Compare demographic and baseline clinical characteristics between
           particpants allocated to the digoxin and placebo groups."),
-            
-            br(),
-            
-            #Age comparison
-            h3("Demographic Comparison"),
-            
-            p("Examine differenced in the age distribution of participants across
+          
+          br(),
+          
+          #Age comparison
+          h3("Demographic Comparison"),
+          
+          p("Examine differenced in the age distribution of participants across
           two treatment groups."),
-            
-            
-            
-            
-            wellPanel(
-              h4("Age by Treatment Group"),
-              plotOutput("age_group_plot", height = "350px")
-            ),
-            
-            br(),
-            
-            h3("Clinical Comparisons"),
-            
-            p("Explore differences in baseline clinical measurements between the digoxin
-            and placebo groups."),
-            
-            wellPanel(
-              h4("Baseline Clinical Characteristics by Group"),
-              plotOutput("clinical_group_plot", height ="400px")
-            )
+          
+          
+          
+          
+          wellPanel(
+            h4("Age by Treatment Group"),
+            plotOutput("age_group_plot", height = "350px")
           ),
           
-            
-           
-          #Outcome and analysis tab
+          br(),
+          
+          h3("Clinical Comparisons"),
+          
+          p("Explore differences in baseline clinical measurements between the digoxin
+            and placebo groups."),
+          
+          wellPanel(
+            h4("Baseline Clinical Characteristics by Group"),
+            plotOutput("clinical_group_plot", height ="400px")
+          )
+        ),
+        
+        
+        
+        #Outcome and analysis tab
         tabPanel(
           "Outcome & Analysis",
           
@@ -372,74 +380,65 @@ ui <- fluidPage(
           p("Explore clinical outcomes recorded during the DIG trial."),
           
           br(),
-        
-        
-            h3("Primary Outcome"),
+          
+          
+          h3("Primary Outcome"),
           
           p("The primary outcome examines death or hospitalisation due to worsening
           
           heart failure (DWHF)."),
-            
-        
-            wellPanel(
-              h4("Death or Hospitalisation Due to Heart Failure (DWHF) "),
-              plotOutput("primary_outcome_plot", height ="350px")
-            ),
-    
-  
-            br(),
-            
-            h3("Secondary Outcomes"),
+          
+          
+          wellPanel(
+            h4("Death or Hospitalisation Due to Heart Failure (DWHF) "),
+            plotOutput("primary_outcome_plot", height ="350px")
+          ),
+          
+          
+          br(),
+          
+          h3("Secondary Outcomes"),
           
           p("Explore other clinical outcomes recorded during the trial, including
           hospitalisations for cardiovascular conditions."),
-            
-            wellPanel(
-              h4("Secondary Clinical Outcomes"),
-              plotOutput("secondary_outcomes_plot", height = "400px")
-            )
+          
+          wellPanel(
+            h4("Secondary Clinical Outcomes"),
+            plotOutput("secondary_outcomes_plot", height = "400px")
+          )
         )
-      
-            
-          
-              
-              
-          
-            
-      
-              
-         
-            
-            
-          
-          
-             
-            
-            
-          
-          
-        )
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         
       )
       
     )
     
-)
+  )
   
-
-
+)
 
 # --------------------------------
 # SERVER
 # --------------------------------
 
-server <- function(input, output, session) {
-  
-  # Backend outputs will be connected here.
-  
-  
-}
-
+source("server.R")
 
 # --------------------------------
 # RUN SHINY APP
