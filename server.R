@@ -147,7 +147,7 @@ server <- function(input, output, session) {
     })
     
     # ----------------------------
-    # PARTICIPANT CHARACTERISTICS
+    # TREATMENT COMPARISON
     # ----------------------------
     
     output$age_group_plot <- renderPlot({
