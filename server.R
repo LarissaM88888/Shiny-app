@@ -80,4 +80,69 @@ server <- function(input, output, session) {
       head(data, 20)
     },
     striped = TRUE, bordered = TRUE, hover = TRUE)
+    
+    # ----------------------------
+    # PARTICIPANT CHARACTERISTICS
+    # ----------------------------
+    
+    # age distribution
+    output$age_distribution_plot <- renderPlot({
+      ggplot(data = dig_data(),
+             mapping = aes(x = AGE)) +
+        geom_histogram(bins = 25,
+                       fill = "royalblue",
+                       colour = "white") +
+        labs(
+          x = "Age (Years)",
+          y = "Number of Participants"
+        ) +
+        theme_minimal()
+    })
+    
+    # sex distribution
+    output$sex_distribution_plot <- renderPlot({
+      ggplot(data = dig_data(),
+             mapping = aes(x = Sex, fill = Sex)) +
+        geom_bar() +
+        labs(
+          x = "Sex",
+          y = "Number of Participants"
+        ) +
+        scale_fill_manual(values = c(
+          "Male" = "lightblue",
+          "Female" = "lightpink"
+        )) + 
+        theme_minimal()
+    })
+    
+    output$clinical_charcteristics_plot <- renderPlot({
+      
+      clinical_variables <- c("BMI", "KLEVEL", "CREAT", "DIABP", "SYSBP")
+      
+      clinical_data <- dig_data() %>%
+        select(clinical_variables) %>%
+        pivot_longer(
+          cols = everything(),
+          names_to = "Characteristic",
+          values_to = "Value"
+        )
+      
+      ggplot(clinical_data,
+             aes(x = Value)) +
+        geom_histogram(
+          bins = 25,
+          fill = "royalblue",
+          colour = "white"
+        ) +
+        facet_wrap(
+          ~ Characteristic,
+          scales = "free",
+          ncol = 2
+        ) +
+        labs(
+          x = "Measurement",
+          y = "Number of Participants"
+        ) +
+        theme_minimal()
+    })
 }

@@ -2,6 +2,7 @@
 # data preparation for the R Shiny app
 
 library(dplyr)
+library(tidyr)
 
 dig <- data %>%
   mutate(Treatment = factor(TRTMT, levels = c(0, 1), labels = c("Placebo", "Digoxin")),
