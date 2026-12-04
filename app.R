@@ -250,8 +250,6 @@ ui <- fluidPage(
           ),
           br(),
           
-          
-          
           # Dataset summary
           h3("Dataset Summary"),
           
@@ -278,7 +276,11 @@ ui <- fluidPage(
           
           tableOutput("data_table")
         ),
-        #Participant Characteristics tab
+        
+        # ----------------------------
+        # PARTICIPANT CHARACTERISTICS
+        # ----------------------------
+        
         tabPanel(
           "Participant Characteristics",
           h2("Participant Characteristics"),
