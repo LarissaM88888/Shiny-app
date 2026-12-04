@@ -24,6 +24,7 @@ ui <- fluidPage(
     base_font = font_google("Roboto")
   ),
   
+  
   # App title
   div(
     style = "padding: 20px 0 25px 0;",
