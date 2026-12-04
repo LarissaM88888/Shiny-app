@@ -43,7 +43,7 @@ server <- function(input, output, session) {
            y = "Number of Patients") +
       theme_minimal()
   )
-  
+  lsk
   # ----------------------------
   # DATA OVERVIEW TAB
   # ----------------------------
