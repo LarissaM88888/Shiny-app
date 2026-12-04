@@ -130,7 +130,7 @@ ui <- fluidPage(
       tabsetPanel(
         
         # ----------------------------
-        # OVERVIEW TAB
+        # OVERVIEW
         # ----------------------------
         
         tabPanel(
@@ -215,7 +215,7 @@ ui <- fluidPage(
         ),
         
         # ----------------------------
-        # DATA OVERVIEW TAB
+        # DATA OVERVIEW
         # ----------------------------
         
         tabPanel(
@@ -324,13 +324,10 @@ ui <- fluidPage(
           )
         ),
         
+        # ----------------------------
+        # TREATMENT COMPARISON
+        # ----------------------------
         
-        
-        
-        
-        
-        
-        #Treatment comparison tab
         tabPanel(
           "Treatment Comparison",
           
@@ -346,9 +343,6 @@ ui <- fluidPage(
           
           p("Examine differenced in the age distribution of participants across
           two treatment groups."),
-          
-          
-          
           
           wellPanel(
             h4("Age by Treatment Group"),

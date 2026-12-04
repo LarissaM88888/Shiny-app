@@ -145,4 +145,56 @@ server <- function(input, output, session) {
         ) +
         theme_minimal()
     })
+    
+    # ----------------------------
+    # PARTICIPANT CHARACTERISTICS
+    # ----------------------------
+    
+    output$age_group_plot <- renderPlot({
+      
+      ggplot(data = dig_data(),
+             mapping = aes(x = Treatment, y = AGE, fill = Treatment)) +
+        geom_boxplot(alpha = 0.4) +
+        scale_fill_manual(values = c(
+          "Placebo" = "green",
+          "Digoxin" = "purple"
+        )) +
+        labs(
+          x = "Treatment Group",
+          y = "Age (Years)") +
+        theme_minimal()
+    })
+    
+    output$clinical_group_plot <- renderPlot({
+      
+      clinical_variables <- c("BMI", "KLEVEL", "CREAT", "DIABP", "SYSBP")
+      
+      clinical_data <- dig_data() %>%
+        select(Treatment, clinical_variables) %>%
+        pivot_longer(
+          cols = -Treatment,
+          names_to = "Characteristic",
+          values_to = "Value"
+        )
+      
+      ggplot(data = clinical_data,
+             mapping = aes(x = Treatment, y = Value, fill = Treatment)) +
+        geom_boxplot(alpha = 0.4, na.rm = TRUE) +
+        facet_wrap(
+          ~ Characteristic,
+          scales = "free",
+          ncol = 2
+        ) +
+        scale_fill_manual(
+          values = c(
+            "Placebo" = "green",
+            "Digoxin" = "purple"
+          )
+        ) +
+        labs(
+          x = "Treatment Group",
+          y = "Measurement"
+        ) +
+        theme_minimal()
+    })
 }
