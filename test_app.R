@@ -1,19 +1,12 @@
 # testing the app to see does 'Run App' work in a different script
+
 library(shiny)
-
-data <- read.csv("data/DIG-1.csv")
-
-# --------------------------------
-# DATA PREPARATION
-# --------------------------------
-
-source("data_preparation.R")
 
 # --------------------------------
 # USER INTERFACE
 # --------------------------------
 
-user_interface <- fluidPage(
+ui <- fluidPage(
   
   # Dashboard styling
   tags$head(
@@ -413,4 +406,4 @@ source("server.R")
 # RUN SHINY APP
 # --------------------------------
 
-shinyApp(ui = user_interface, server = server)
+shinyApp(ui = ui, server = server)

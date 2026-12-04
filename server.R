@@ -3,6 +3,12 @@ library(ggplot2)
 
 server <- function(input, output, session) {
   
+  # --------------------------------
+  # DATA PREPARATION
+  # --------------------------------
+  
+  source("data_preparation.R")
+  
   # ----------------------------
   # OVERVIEW TAB
   # ----------------------------
