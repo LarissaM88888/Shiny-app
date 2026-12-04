@@ -197,4 +197,55 @@ server <- function(input, output, session) {
         ) +
         theme_minimal()
     })
+    
+    # ----------------------------
+    # OUTCOME AND ANALYSIS
+    # ----------------------------
+    
+    output$primary_outcome_plot <- renderPlot({
+      
+      ggplot(data = dig_data(),
+             mapping = aes(x = Treatment, fill = DWHF)) +
+        geom_bar(position = "fill", na.rm = TRUE) +
+        scale_fill_manual(values = c(
+          "No" = "green",
+          "Yes" = "red"
+        )) +
+        labs(
+          x = "Treatment Group",
+          y = "Proportion of Participants",
+          fill = "DWHF"
+        ) +
+        theme_minimal()
+    })
+    
+    output$secondary_outcomes_plot <- renderPlot({
+      
+      secondary_variables <- c("DEATH", "HOSP", "CVD")
+      
+      secondary_data <- dig_data() %>%
+        select(Treatment, secondary_variables) %>%
+        pivot_longer(
+          cols = -Treatment,
+          names_to = "Outcome",
+          values_to = "Value"
+        ) %>%
+        filter(!is.na(Value))
+      
+      ggplot(data = secondary_data,
+             mapping = aes(x = Treatment, fill = factor(Value))) +
+        geom_bar(position = "fill") +
+        facet_wrap(~ Outcome) +
+        scale_fill_manual(
+          values = c(
+            "0" = "green",
+            "1" = "red"
+          ), 
+          labels = c("No", "Yes")
+        ) +
+        labs(x = "Treatment Group",
+             y = "Proportion of Participants",
+             fill = "Outcome") +
+        theme_minimal()
+    })
 }

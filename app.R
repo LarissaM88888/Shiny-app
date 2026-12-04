@@ -362,9 +362,10 @@ ui <- fluidPage(
           )
         ),
         
+        # ----------------------------
+        # OUTCOME AND ANALYSIS
+        # ----------------------------
         
-        
-        #Outcome and analysis tab
         tabPanel(
           "Outcome & Analysis",
           
@@ -374,19 +375,16 @@ ui <- fluidPage(
           
           br(),
           
-          
           h3("Primary Outcome"),
           
           p("The primary outcome examines death or hospitalisation due to worsening
           
           heart failure (DWHF)."),
           
-          
           wellPanel(
             h4("Death or Hospitalisation Due to Heart Failure (DWHF) "),
             plotOutput("primary_outcome_plot", height ="350px")
           ),
-          
           
           br(),
           
@@ -400,31 +398,9 @@ ui <- fluidPage(
             plotOutput("secondary_outcomes_plot", height = "400px")
           )
         )
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
       )
-      
     )
-    
   )
-  
 )
 
 # --------------------------------
