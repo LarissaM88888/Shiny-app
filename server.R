@@ -54,16 +54,25 @@ server <- function(input, output, session) {
     data <- dig_data()
     
     data %>% summarise(
-      Partipants = n(),
-      Mean_Age = round(mean(AGE, na.rm = TRUE), 2),
+      Participants = n(),
+      MEAN_AGE = round(mean(AGE, na.rm = TRUE), 2),
       SD_AGE = round(sd(AGE, na.rm = TRUE), 2),
       MEAN_BMI = round(mean(BMI, na.rm = TRUE), 2),
       SD_BMI = round(sd(BMI, na.rm = TRUE), 2),
       MEAN_KLEVEL = round(mean(KLEVEL, na.rm = TRUE), 2),
       SD_KLEVEL = round(sd(KLEVEL, na.rm = TRUE), 2),
       MEAN_CREAT = round(mean(CREAT, na.rm = TRUE), 2),
-      SD_CREAT = round(sd(CREAT, na.rm = TRUE), 2),
-    )
+      SD_CREAT = round(sd(CREAT, na.rm = TRUE), 2)
+    ) %>%
+      pivot_longer(
+        cols = -Participants,
+        names_to = c(".value", "Variable"),
+        names_pattern = "(MEAN|SD)_(.*)"
+      ) %>%
+      rename(`Number of Participants` = Participants,
+             `Standard Deviation` = SD,
+             Mean = MEAN) %>%
+      select(Variable, `Number of Participants`, Mean, `Standard Deviation`)
   })
   
   # data structure
