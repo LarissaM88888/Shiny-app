@@ -23,6 +23,7 @@ server <- function(input, output, session) {
       data <- data %>% filter(Treatment == input$treatment_filter)
     }
     
+    
     # sex
     if (input$sex_filter != "All") {
       data <- data %>% filter(Sex == input$sex_filter)
